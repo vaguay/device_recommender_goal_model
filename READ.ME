@@ -1,0 +1,198 @@
+A goal-based AI recommendation system that recommends computing devices by modeling **what users are trying to accomplish**, not just the preferences they explicitly state.
+
+---
+
+## Motivation
+
+Traditional recommendation systems often optimize for stated preferences:
+
+> "I want something cheap."
+
+But preferences don't always exactly capture a user's underlying objective.
+
+A student asking for the cheapest laptop may actually need:
+
+- all-day battery life
+- portability
+- reliability
+- connectivity
+
+This project separates **preferences** from **goals**, allowing the system to infer latent user needs before generating recommendations.
+
+---
+
+## Key Features
+
+- Goal-based reasoning instead of preference-only matching
+- Hidden goal inference using user profiles and contextual rules
+- Explainable AI recommendations with human-readable justifications
+- Multiple decision strategies inspired by the VOTE framework
+- Qualitative reasoning using ordinal feature importance (A/B/C)
+- Fictional device catalog designed to evaluate reasoning rather than database size
+
+---
+
+## System Architecture
+
+```
+User
+│
+├── Explicit Goals
+├── Feature Preferences
+├── User Type
+├── Purchase History
+└── Relationships
+          │
+          ▼
+Hidden Goal Inference
+          │
+          ▼
+Goal → Feature Inference
+          │
+          ▼
+Qualitative Scoring
+          │
+          ▼
+Decision Strategies
+    • History
+    • Relationships
+    • Compatibility
+    • Community Norms
+    • No-Device Strategy
+          │
+          ▼
+Explainable Recommendation
+```
+
+---
+
+## Core Components
+
+### Goal Modeling
+
+Users specify **high-level goals** rather than hardware specifications.
+
+Examples:
+
+- Gaming
+- Student Productivity
+- Creative Work
+- Office Work
+- Reliability
+- Budget
+
+These goals are translated into feature requirements automatically.
+
+---
+
+### Hidden Goal Inference
+
+The system infers goals users never explicitly mention.
+
+Example:
+
+```
+User:
+"I just need something cheap."
+
+↓
+
+System infers:
+
+• Student Productivity
+• Reliability
+• Portability
+• Battery Life
+```
+
+This mimics how a knowledgeable salesperson reasons about customer needs.
+
+---
+
+### Explainable Recommendations
+
+Instead of producing only a recommendation, the system explains:
+
+- why the device was selected
+- which goals influenced the decision
+- tradeoffs considered
+- why competing devices were rejected
+
+Example output:
+
+```
+Recommendation:
+StudentBook Plus
+
+Why:
+
+✓ High battery life
+✓ Excellent portability
+✓ Reliable for coursework
+✓ Matches inferred productivity goals
+
+Tradeoffs:
+
+• Moderate graphics performance
+```
+
+---
+
+## Decision Strategies
+
+The recommender combines multiple reasoning strategies:
+
+- Preference Matching
+- Goal Inference
+- Relationship Reasoning
+- Purchase History
+- Ecosystem Compatibility
+- Community Norms
+- No-Device Recommendation
+
+The system can even recommend **not purchasing a device** when an existing one already satisfies the user's goals.
+
+---
+
+## Technologies
+
+- Python
+- Object-Oriented Programming
+- Rule-Based AI
+- Explainable AI (XAI)
+- Knowledge Representation
+- Goal-Based Reasoning
+
+---
+
+## Example Users
+
+The notebook includes multiple user scenarios:
+
+- Budget Student
+- Competitive Gamer
+- Parent
+- Creative Professional
+- Senior User
+
+Each demonstrates different combinations of goals, inference, and recommendation strategies.
+
+---
+
+## Key Insight
+
+> Recommendation systems improve by building richer models of users—not simply by adding more products.
+
+Rather than optimizing over a larger catalog, this project models **intent**, **context**, and **purpose** to produce recommendations that better align with what users actually need.
+
+---
+
+## Future Improvements
+
+- Learn goal-inference rules from interaction data
+- Replace rule-based reasoning with probabilistic inference
+- Incorporate LLMs for natural-language goal extraction
+- Learn feature importance dynamically from user feedback
+- Support hybrid symbolic + machine learning recommendation pipelines
+
+---
